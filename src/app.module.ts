@@ -4,6 +4,7 @@ import { ConfigModule,ConfigService } from '@nestjs/config';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { EventsModule } from './events/events.module.js';
+import { ReservationsModule } from './reservations/reservations.module.js';
 
 @Module({
 
@@ -18,7 +19,8 @@ import { EventsModule } from './events/events.module.js';
         uri: configService.get<string>('MONGODB_URI'),
       }),
     }),
-    EventsModule
+    EventsModule,
+    ReservationsModule
   ],
 
   controllers: [AppController],
