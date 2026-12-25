@@ -1,5 +1,7 @@
 import { Controller, Post, Body, Get, Query, Param ,Patch} from '@nestjs/common';
 import {ReservationsService} from './reservations.service.js'
+import { ParseObjectIdPipe } from '../pipes/parse-object-id.pipe.js';
+import { CreateReservationDto } from './dto/create-reservation.dto.js';
 
 
 @Controller('reservations')
@@ -7,7 +9,7 @@ export class ReservationsController {
     constructor(private readonly reservationService:ReservationsService){}
 
     @Post('create')
-    create(@Body() body: any){
+    create(@Body() body: CreateReservationDto){
         return this.reservationService.create(body);
     }
 
@@ -17,12 +19,12 @@ export class ReservationsController {
     }
 
     @Get(':id')
-    findOne(@Param('id') id: string){
+    findOne(@Param('id',ParseObjectIdPipe) id: string){
         return this.reservationService.findOne(id)
     }
 
     @Patch(':id/cancel')
-    cancel(@Param('id') id: string){
+    cancel(@Param('id',ParseObjectIdPipe) id: string){
         return this.reservationService.cancel(id);
     }
 }
