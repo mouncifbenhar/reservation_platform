@@ -1,5 +1,8 @@
 import { Controller, Get , Post , Body, Param, Patch, Delete, Query } from '@nestjs/common';
 import { EventsService } from './events.service.js';
+import { CreateEventDto } from './dto/create-event.dto.js';
+import { ParseObjectIdPipe } from '../pipes/parse-object-id.pipe.js';
+import { UpdateEventDto } from './dto/update-event.dto.js';
 
 
 @Controller('events')
@@ -24,25 +27,25 @@ export class EventsController {
 }
 
     @Post('create')
-    create(@Body() body: any){
+    create(@Body() body: CreateEventDto){
         return this.eventService.create(body);
     }
 
     @Get(':id')
-    findOne(@Param('id') id: string){
+    findOne(@Param('id',ParseObjectIdPipe) id: string){
         return this.eventService.findOne(id);
     }
 
     @Patch('update/:id')
     update(
-        @Param('id') id: string,
-        @Body() body: any
+        @Param('id',ParseObjectIdPipe) id: string,
+        @Body() body: UpdateEventDto
     ){
         return this.eventService.update(id,body)
     }
 
     @Delete('deleted/:id')
-    remove(@Param('id') id: string){
+    remove(@Param('id', ParseObjectIdPipe) id: string){
         return this.eventService.remove(id)
     }
 
