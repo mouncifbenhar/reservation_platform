@@ -5,6 +5,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { EventsModule } from './events/events.module.js';
 import { ReservationsModule } from './reservations/reservations.module.js';
+import { UsersModule } from './users/users.module.js';
 
 @Module({
 
@@ -20,7 +21,8 @@ import { ReservationsModule } from './reservations/reservations.module.js';
       }),
     }),
     EventsModule,
-    ReservationsModule
+    ReservationsModule,
+    UsersModule
   ],
 
   controllers: [AppController],
